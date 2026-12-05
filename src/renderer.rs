@@ -997,7 +997,10 @@ fn render_table<W: Write>(
         match node {
             Node::TableCell(cell) => {
                 let content = render_inline_content(&cell.values);
-                let width = column_widths.get(cell.column).copied().unwrap_or(0);
+                let width = column_widths
+                    .get(cell.column as usize)
+                    .copied()
+                    .unwrap_or(0);
 
                 for value in &cell.values {
                     render_node_inline(value, 0, true, highlighter, config, writer)?;
@@ -1076,10 +1079,11 @@ fn calculate_column_widths(nodes: &[Node]) -> Vec<usize> {
                 let content = render_inline_content(&cell.values);
                 let width = visible_width(&content);
 
-                if cell.column >= column_widths.len() {
-                    column_widths.resize(cell.column + 1, 0);
+                let column = cell.column as usize;
+                if column >= column_widths.len() {
+                    column_widths.resize(column + 1, 0);
                 }
-                column_widths[cell.column] = column_widths[cell.column].max(width);
+                column_widths[column] = column_widths[column].max(width);
             }
             _ => {}
         }
@@ -1205,7 +1209,10 @@ fn render_table_cell<W: Write>(
     write!(writer, "{}", "│ ".color(config.theme.table_border))?;
 
     let content = render_inline_content(&cell.values);
-    let width = column_widths.get(cell.column).copied().unwrap_or(0);
+    let width = column_widths
+        .get(cell.column as usize)
+        .copied()
+        .unwrap_or(0);
 
     for value in &cell.values {
         render_node_inline(value, 0, true, highlighter, config, writer)?;
