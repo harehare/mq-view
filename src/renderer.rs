@@ -1404,6 +1404,7 @@ mod tests {
     #[test]
     fn test_render_inline_content_text() {
         let nodes = vec![Node::Text(mq_markdown::Text {
+            escaped: false,
             value: "Hello".to_string(),
             position: None,
         })];
@@ -1425,6 +1426,7 @@ mod tests {
     fn test_render_inline_content_strong() {
         let nodes = vec![Node::Strong(mq_markdown::Strong {
             values: vec![Node::Text(mq_markdown::Text {
+                escaped: false,
                 value: "bold".to_string(),
                 position: None,
             })],
@@ -1438,6 +1440,7 @@ mod tests {
     fn test_render_inline_content_emphasis() {
         let nodes = vec![Node::Emphasis(mq_markdown::Emphasis {
             values: vec![Node::Text(mq_markdown::Text {
+                escaped: false,
                 value: "italic".to_string(),
                 position: None,
             })],
@@ -1472,6 +1475,7 @@ mod tests {
         let nodes = vec![
             Node::TableCell(mq_markdown::TableCell {
                 values: vec![Node::Text(mq_markdown::Text {
+                    escaped: false,
                     value: "Short".to_string(),
                     position: None,
                 })],
@@ -1481,6 +1485,7 @@ mod tests {
             }),
             Node::TableCell(mq_markdown::TableCell {
                 values: vec![Node::Text(mq_markdown::Text {
+                    escaped: false,
                     value: "Very Long Text".to_string(),
                     position: None,
                 })],
