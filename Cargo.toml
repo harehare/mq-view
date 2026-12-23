@@ -128,7 +128,7 @@ tree-sitter-toml-ng = {version = "0.7", optional = true}
 tree-sitter-typescript = {version = "0.23.2", optional = true}
 tree-sitter-yaml = {version = "0.7", optional = true}
 unicode-width = "0.2.2"
-viuer = {version = "0.11"}
+viuer = {version = "0.12"}
 
 [dev-dependencies]
 rstest = "0.29.0"
