@@ -797,7 +797,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -3488,9 +3488,9 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-mq"
-version = "0.1.16"
+version = "0.1.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "74393c0f2d730cc62e3050e08eba01e438ec21c75156c16ff34afc208adda93a"
+checksum = "7e770792e3cf9367cf7cf7ce4c060d015298265cad85cb5fed34a5b01ab0c4ac"
 dependencies = [
  "cc",
  "tree-sitter-language",
